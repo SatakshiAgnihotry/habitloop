@@ -146,4 +146,4 @@ tools/seed, tools/mock-wearable    demo data and the command-line partner
 | End-to-end walkthrough | [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md) |
 | Network architecture diagram | [docs/network-architecture.png](docs/network-architecture.png) (source: [.drawio](docs/network-architecture.drawio)) |
 | AWS deployment screenshots | [docs/screenshots/](docs/screenshots/README.md) |
-| Demo recording (5–10 minutes) | _link to the recording_ |
+| Demo recording | https://nagarro-my.sharepoint.com/:v:/p/satakshi_agnihotri/IQANYvAICHozQ5Dzb0QthnAIAY7-vgvBNjU5jo--63z1Mww?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=QGHg8i |
