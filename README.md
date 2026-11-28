@@ -3,7 +3,12 @@
 **A multi-tenant habit tracker with communities, challenges, a simulated wearable, analytics and recommendations.**
 NAGP Case Study 3: "HabitLoop: A Multi-Tenant Activity Platform with External Integrations".
 
-**Live:** https://dy4b62qmjjxaz.cloudfront.net (AWS, ap-south-1)
+**Github:** https://github.com/SatakshiAgnihotry/habitloop
+
+**Demo Video:** https://nagarro-my.sharepoint.com/:v:/p/satakshi_agnihotri/IQANYvAICHozQ5Dzb0QthnAIAY7-vgvBNjU5jo--63z1Mww?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=QGHg8i
+
+**AWS deployment:** was live at https://dy4b62qmjjxaz.cloudfront.net (ap-south-1). It was torn down on 29 Nov 2026
+after the evaluation to stop costs, so the link no longer works.
 
 | | |
 |---|---|
