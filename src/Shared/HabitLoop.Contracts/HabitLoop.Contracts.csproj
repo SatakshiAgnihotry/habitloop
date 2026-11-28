@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Plain contract code with NO ASP.NET Core dependency: shared enums, the event envelope and payloads,
+    JSON rules, the partner webhook format, webhook signing and the partner-event normalizer.
+    Used by every service (through HabitLoop.Shared) AND by the Partner Event Lambda, which must stay small
+    and must not need the ASP.NET Core runtime.
+  -->
+  <PropertyGroup>
+    <RootNamespace>HabitLoop.Shared</RootNamespace>
+  </PropertyGroup>
+
+</Project>

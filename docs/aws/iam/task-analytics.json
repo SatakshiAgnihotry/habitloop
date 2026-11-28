@@ -1,0 +1,17 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "OwnTableOnly",
+      "Effect": "Allow",
+      "Action": ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:Query", "dynamodb:DescribeTable"],
+      "Resource": "arn:aws:dynamodb:{{REGION}}:{{ACCOUNT_ID}}:table/habitloop-analytics"
+    },
+    {
+      "Sid": "ConsumeOwnQueueOnly",
+      "Effect": "Allow",
+      "Action": ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:GetQueueAttributes"],
+      "Resource": "arn:aws:sqs:{{REGION}}:{{ACCOUNT_ID}}:habitloop-analytics-queue"
+    }
+  ]
+}

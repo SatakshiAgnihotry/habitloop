@@ -1,0 +1,22 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "OwnerFullAccess",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::{{ACCOUNT_ID}}:root" },
+      "Action": "sqs:*",
+      "Resource": "arn:aws:sqs:{{REGION}}:{{ACCOUNT_ID}}:habitloop-recommendation-queue"
+    },
+    {
+      "Sid": "EventBridgeRulesOnHlBusCanSend",
+      "Effect": "Allow",
+      "Principal": { "Service": "events.amazonaws.com" },
+      "Action": "sqs:SendMessage",
+      "Resource": "arn:aws:sqs:{{REGION}}:{{ACCOUNT_ID}}:habitloop-recommendation-queue",
+      "Condition": {
+        "ArnLike": { "aws:SourceArn": "arn:aws:events:{{REGION}}:{{ACCOUNT_ID}}:rule/habitloop-bus/*" }
+      }
+    }
+  ]
+}

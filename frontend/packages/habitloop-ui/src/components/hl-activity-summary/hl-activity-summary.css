@@ -1,0 +1,57 @@
+@import '../../global/shared.css';
+
+h3 {
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--hl-text-muted, #5f6b7f);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  background: var(--hl-surface, #ffffff);
+  border: 1px solid var(--hl-border, #dfe3ec);
+  border-radius: var(--hl-radius-md, 14px);
+}
+
+.value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--hl-heading, #1b2a59);
+}
+
+.of {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--hl-text-muted, #5f6b7f);
+}
+
+.label {
+  font-size: 0.85rem;
+  color: var(--hl-text-muted, #5f6b7f);
+}
+
+.meter {
+  margin-top: 8px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--hl-surface-alt, #f3f5fa);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--hl-success, #2b8a3e);
+}

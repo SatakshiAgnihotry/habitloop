@@ -1,0 +1,42 @@
+{
+  "name": "@habitloop/ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HabitLoop Web Components (StencilJS): activity summary, challenge card, partner tile, charts, streak badge, recommendation card.",
+  "main": "dist/index.cjs.js",
+  "module": "dist/index.js",
+  "types": "dist/types/index.d.ts",
+  "collection": "dist/collection/collection-manifest.json",
+  "collection:main": "dist/collection/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs.js"
+    },
+    "./dist/components/*": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js"
+    },
+    "./loader": {
+      "import": "./loader/index.js",
+      "require": "./loader/index.cjs",
+      "types": "./loader/index.d.ts"
+    }
+  },
+  "files": [
+    "dist/",
+    "loader/"
+  ],
+  "scripts": {
+    "build": "stencil build",
+    "start": "stencil build --dev --watch --serve"
+  },
+  "devDependencies": {
+    "@stencil/core": "^4.45.4",
+    "@stencil/vitest": "^1.16.2",
+    "@types/node": "^24.0.0",
+    "vitest": "^5.1.1"
+  },
+  "license": "MIT"
+}

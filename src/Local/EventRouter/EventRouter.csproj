@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- LOCAL ONLY: plays EventBridge + SQS + the Partner Event Lambda inside Docker Compose. Never deployed to AWS. -->
+  <PropertyGroup>
+    <RootNamespace>HabitLoop.EventRouter</RootNamespace>
+    <AssemblyName>HabitLoop.EventRouter</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\HabitLoop.Shared\HabitLoop.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,8 @@
+{
+  "detail-type": [
+    "habit.schedule.changed",
+    "habit.archived",
+    "activity.logged",
+    "challenge.joined"
+  ]
+}

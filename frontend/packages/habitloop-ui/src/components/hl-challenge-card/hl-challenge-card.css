@@ -1,0 +1,79 @@
+@import '../../global/shared.css';
+
+.challenge {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.title {
+  font: inherit;
+  font-weight: 700;
+  color: var(--hl-heading, #1b2a59);
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.title:hover {
+  text-decoration: underline;
+}
+
+.description {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--hl-text-muted, #5f6b7f);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 4px 0 0;
+}
+
+.meta div {
+  display: flex;
+  flex-direction: column;
+}
+
+.meta dt {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--hl-text-muted, #5f6b7f);
+}
+
+.meta dd {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}

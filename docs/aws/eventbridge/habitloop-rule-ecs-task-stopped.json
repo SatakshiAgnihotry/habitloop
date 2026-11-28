@@ -1,0 +1,12 @@
+{
+  "source": ["aws.ecs"],
+  "detail-type": ["ECS Task State Change"],
+  "detail": {
+    "clusterArn": ["arn:aws:ecs:{{REGION}}:{{ACCOUNT_ID}}:cluster/habitloop-cluster"],
+    "lastStatus": ["STOPPED"],
+    "$or": [
+      { "stopCode": ["EssentialContainerExited", "TaskFailedToStart", "UserInitiated"] },
+      { "stoppedReason": [{ "prefix": "Task failed" }] }
+    ]
+  }
+}

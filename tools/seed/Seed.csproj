@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Demo data: users, communities, challenges and 4 weeks of history, through the public API. See README.md. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>HabitLoop.Seed</RootNamespace>
+    <AssemblyName>seed</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Shared\HabitLoop.Contracts\HabitLoop.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

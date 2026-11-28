@@ -1,0 +1,95 @@
+{
+  "family": "habitloop-analytics-service",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
+  "cpu": "256",
+  "memory": "1024",
+  "runtimePlatform": {
+    "cpuArchitecture": "X86_64",
+    "operatingSystemFamily": "LINUX"
+  },
+  "executionRoleArn": "arn:aws:iam::{{ACCOUNT_ID}}:role/habitloop-ecs-task-execution-role",
+  "taskRoleArn": "arn:aws:iam::{{ACCOUNT_ID}}:role/habitloop-analytics-task-role",
+  "containerDefinitions": [
+    {
+      "name": "analytics-service",
+      "image": "{{ACCOUNT_ID}}.dkr.ecr.{{REGION}}.amazonaws.com/habitloop/analytics-service:{{IMAGE_TAG}}",
+      "essential": true,
+      "portMappings": [
+        {
+          "name": "http",
+          "containerPort": 8080,
+          "protocol": "tcp",
+          "appProtocol": "http"
+        }
+      ],
+      "environment": [
+        {
+          "name": "ASPNETCORE_ENVIRONMENT",
+          "value": "Production"
+        },
+        {
+          "name": "Jwt__Issuer",
+          "value": "habitloop"
+        },
+        {
+          "name": "Jwt__Audience",
+          "value": "habitloop"
+        },
+        {
+          "name": "Jwt__ExpiryMinutes",
+          "value": "1440"
+        },
+        {
+          "name": "AWS__Region",
+          "value": "{{REGION}}"
+        },
+        {
+          "name": "Swagger__Enabled",
+          "value": "false"
+        },
+        {
+          "name": "DynamoDb__Mode",
+          "value": "DynamoDb"
+        },
+        {
+          "name": "DynamoDb__TableName",
+          "value": "habitloop-analytics"
+        },
+        {
+          "name": "DynamoDb__CreateTableOnStartup",
+          "value": "false"
+        },
+        {
+          "name": "Sqs__QueueUrl",
+          "value": "https://sqs.{{REGION}}.amazonaws.com/{{ACCOUNT_ID}}/habitloop-analytics-queue"
+        },
+        {
+          "name": "Services__UserService",
+          "value": "http://user-service:8080"
+        },
+        {
+          "name": "Services__ChallengeService",
+          "value": "http://challenge-service:8080"
+        }
+      ],
+      "secrets": [
+        {
+          "name": "Jwt__Key",
+          "valueFrom": "{{JWT_SECRET_ARN}}"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/habitloop-analytics-service",
+          "awslogs-region": "{{REGION}}",
+          "awslogs-stream-prefix": "ecs"
+        }
+      },
+      "stopTimeout": 30
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "habitloop-frontend",
+  "private": true,
+  "description": "HabitLoop frontend monorepo: Stencil component library + SvelteKit app.",
+  "workspaces": [
+    "packages/habitloop-ui",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm run build -w @habitloop/ui && npm run build -w @habitloop/web",
+    "dev": "npm run dev -w @habitloop/web",
+    "check": "npm run check -w @habitloop/web",
+    "lint": "npm run lint -w @habitloop/web",
+    "format": "npm run format -w @habitloop/web"
+  }
+}

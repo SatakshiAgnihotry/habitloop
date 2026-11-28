@@ -1,0 +1,57 @@
+@import '../../global/shared.css';
+
+.rec {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-left: 4px solid var(--hl-primary, #3b5bdb);
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.rec.Challenge,
+.rec.Community {
+  border-left-color: var(--hl-accent, #f08c00);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.icon {
+  font-size: 1.2rem;
+}
+
+.type {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--hl-text-muted, #5f6b7f);
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--hl-heading, #1b2a59);
+}
+
+.reason,
+.change {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.why {
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}

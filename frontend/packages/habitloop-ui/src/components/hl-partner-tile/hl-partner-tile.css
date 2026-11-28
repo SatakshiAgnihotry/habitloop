@@ -1,0 +1,83 @@
+@import '../../global/shared.css';
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tile.connected {
+  border-color: var(--hl-success, #2b8a3e);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.icon {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--hl-heading, #1b2a59);
+}
+
+.name p {
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+}
+
+.types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 0;
+}
+
+.details div {
+  display: flex;
+  flex-direction: column;
+}
+
+.details dt {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--hl-text-muted, #5f6b7f);
+}
+
+.details dd {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.external-id {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.extra {
+  border-top: 1px solid var(--hl-border, #dfe3ec);
+  padding-top: 12px;
+}

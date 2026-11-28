@@ -1,0 +1,10 @@
+{
+  "detail-type": [
+    "habit.created",
+    "habit.schedule.changed",
+    "habit.archived",
+    "activity.logged",
+    "challenge.joined",
+    "recommendation.accepted"
+  ]
+}

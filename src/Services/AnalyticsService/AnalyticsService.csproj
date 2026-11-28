@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>HabitLoop.AnalyticsService</RootNamespace>
+    <AssemblyName>HabitLoop.AnalyticsService</AssemblyName>
+    <UserSecretsId>habitloop-analytics-service</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\HabitLoop.Shared\HabitLoop.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AWSSDK.DynamoDBv2" />
+  </ItemGroup>
+
+</Project>

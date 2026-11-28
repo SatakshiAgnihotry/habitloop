@@ -1,0 +1,498 @@
+{
+  "widgets": [
+    {
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 24,
+      "height": 2,
+      "properties": {
+        "markdown": "# HabitLoop (habitloop-cluster, ap-south-1)\nTraffic, latency and errors at the ALB · ECS services · event queues · Partner Event Lambda · login failures. Alarms: see the **habitloop-** alarms (SNS topic **Habitloop-alerts**)."
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 2,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "region": "{{REGION}}",
+        "view": "timeSeries",
+        "stacked": false,
+        "period": 60,
+        "title": "ALB requests",
+        "stat": "Sum",
+        "metrics": [
+          [
+            "AWS/ApplicationELB",
+            "RequestCount",
+            "LoadBalancer",
+            "{{ALB_ARN_SUFFIX}}"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 8,
+      "y": 2,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "region": "{{REGION}}",
+        "view": "timeSeries",
+        "stacked": false,
+        "period": 60,
+        "title": "ALB target response time (s)",
+        "metrics": [
+          [
+            "AWS/ApplicationELB",
+            "TargetResponseTime",
+            "LoadBalancer",
+            "{{ALB_ARN_SUFFIX}}",
+            {
+              "stat": "Average",
+              "label": "average"
+            }
+          ],
+          [
+            "...",
+            {
+              "stat": "p95",
+              "label": "p95"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 16,
+      "y": 2,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "region": "{{REGION}}",
+        "view": "timeSeries",
+        "stacked": false,
+        "period": 60,
+        "title": "ALB errors",
+        "stat": "Sum",
+        "metrics": [
+          [
+            "AWS/ApplicationELB",
+            "HTTPCode_Target_5XX_Count",
+            "LoadBalancer",
+            "{{ALB_ARN_SUFFIX}}",
+            {
+              "label": "target 5xx"
+            }
+          ],
+          [
+            ".",
+            "HTTPCode_Target_4XX_Count",
+            ".",
+            ".",
+            {
+              "label": "target 4xx"
+            }
+          ],
+          [
+            ".",
+            "HTTPCode_ELB_5XX_Count",
+            ".",
+            ".",
+            {
+              "label": "ALB 5xx (no healthy target)"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 8,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "region": "{{REGION}}",
+        "view": "timeSeries",
+        "stacked": false,
+        "period": 60,
+        "title": "ECS CPU % per service (scales out at 60)",
+        "stat": "Average",
+        "metrics": [
+          [
+            "AWS/ECS",
+            "CPUUtilization",
+            "ClusterName",
+            "habitloop-cluster",
+            "ServiceName",
+            "habitloop-user-service",
+            {
+              "label": "user-service"
+            }
+          ],
+          [
+            "...",
+            "habitloop-activity-service",
+            {
+              "label": "activity-service"
+            }
+          ],
+          [
+            "...",
+            "habitloop-challenge-service",
+            {
+              "label": "challenge-service"
+            }
+          ],
+          [
+            "...",
+            "habitloop-integration-service",
+            {
+              "label": "integration-service"
+            }
+          ],
+          [
+            "...",
+            "habitloop-analytics-service",
+            {
+              "label": "analytics-service"
+            }
+          ],
+          [
+            "...",
+            "habitloop-recommendation-service",
+            {
+              "label": "recommendation-service"
+            }
+          ]
+        ],
+        "annotations": {
+          "horizontal": [
+            {
+              "value": 60,
+              "label": "scale-out target"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 8,
+      "y": 8,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "region": "{{REGION}}",
+        "view": "timeSeries",
+        "stacked": false,
+        "period": 60,
+        "title": "ECS memory % per service",
+        "stat": "Average",
+        "metrics": [
+          [
+            "AWS/ECS",
+            "MemoryUtilization",
+            "ClusterName",
+            "habitloop-cluster",
+            "ServiceName",
+            "habitloop-user-service",
+            {
+              "label": "user-service"
+            }
+          ],
+          [
+            "...",
+            "habitloop-activity-service",
+            {
+              "label": "activity-service"
+            }
+          ],
+          [
+            "...",
+            "habitloop-challenge-service",
+            {
+              "label": "challenge-service"
+            }
+          ],
+          [
+            "...",
+            "habitloop-integration-service",
+            {
+              "label": "integration-service"
+            }
+          ],
+          [
+            "...",
+            "habitloop-analytics-service",
+            {
+              "label": "analytics-service"
+            }
+          ],
+          [
+            "...",
+            "habitloop-recommendation-service",
+            {
+              "label": "recommendation-service"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 16,
+      "y": 8,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "region": "{{REGION}}",
+        "view": "timeSeries",
+        "stacked": false,
+        "period": 60,
+        "title": "Running tasks per service (Container Insights)",
+        "stat": "Average",
+        "metrics": [
+          [
+            "ECS/ContainerInsights",
+            "RunningTaskCount",
+            "ClusterName",
+            "habitloop-cluster",
+            "ServiceName",
+            "habitloop-user-service",
+            {
+              "label": "user-service"
+            }
+          ],
+          [
+            "...",
+            "habitloop-activity-service",
+            {
+              "label": "activity-service"
+            }
+          ],
+          [
+            "...",
+            "habitloop-challenge-service",
+            {
+              "label": "challenge-service"
+            }
+          ],
+          [
+            "...",
+            "habitloop-integration-service",
+            {
+              "label": "integration-service"
+            }
+          ],
+          [
+            "...",
+            "habitloop-analytics-service",
+            {
+              "label": "analytics-service"
+            }
+          ],
+          [
+            "...",
+            "habitloop-recommendation-service",
+            {
+              "label": "recommendation-service"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 14,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "region": "{{REGION}}",
+        "view": "timeSeries",
+        "stacked": false,
+        "period": 60,
+        "title": "Queue depth (messages waiting)",
+        "stat": "Maximum",
+        "metrics": [
+          [
+            "AWS/SQS",
+            "ApproximateNumberOfMessagesVisible",
+            "QueueName",
+            "habitloop-activity-queue",
+            {
+              "label": "habitloop-activity-queue"
+            }
+          ],
+          [
+            "...",
+            "habitloop-integration-queue",
+            {
+              "label": "habitloop-integration-queue"
+            }
+          ],
+          [
+            "...",
+            "habitloop-analytics-queue",
+            {
+              "label": "habitloop-analytics-queue"
+            }
+          ],
+          [
+            "...",
+            "habitloop-recommendation-queue",
+            {
+              "label": "habitloop-recommendation-queue"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 8,
+      "y": 14,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "region": "{{REGION}}",
+        "view": "timeSeries",
+        "stacked": false,
+        "period": 60,
+        "title": "Dead-letter queues (should stay 0)",
+        "stat": "Maximum",
+        "metrics": [
+          [
+            "AWS/SQS",
+            "ApproximateNumberOfMessagesVisible",
+            "QueueName",
+            "habitloop-activity-queue-dlq",
+            {
+              "label": "habitloop-activity-queue-dlq"
+            }
+          ],
+          [
+            "...",
+            "habitloop-integration-queue-dlq",
+            {
+              "label": "habitloop-integration-queue-dlq"
+            }
+          ],
+          [
+            "...",
+            "habitloop-analytics-queue-dlq",
+            {
+              "label": "habitloop-analytics-queue-dlq"
+            }
+          ],
+          [
+            "...",
+            "habitloop-recommendation-queue-dlq",
+            {
+              "label": "habitloop-recommendation-queue-dlq"
+            }
+          ],
+          [
+            "...",
+            "habitloop-partner-events-dlq",
+            {
+              "label": "habitloop-partner-events-dlq"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 16,
+      "y": 14,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "region": "{{REGION}}",
+        "view": "timeSeries",
+        "stacked": false,
+        "period": 60,
+        "title": "Partner Event Lambda",
+        "stat": "Sum",
+        "metrics": [
+          [
+            "AWS/Lambda",
+            "Invocations",
+            "FunctionName",
+            "habitloop-partner-event-processor"
+          ],
+          [
+            ".",
+            "Errors",
+            ".",
+            "."
+          ],
+          [
+            ".",
+            "Throttles",
+            ".",
+            "."
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 20,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "region": "{{REGION}}",
+        "view": "timeSeries",
+        "stacked": false,
+        "period": 60,
+        "title": "App signals from logs (metric filters)",
+        "stat": "Sum",
+        "metrics": [
+          [
+            "HabitLoop",
+            "LoginFailed",
+            {
+              "label": "LoginFailed (auth alarm)"
+            }
+          ],
+          [
+            ".",
+            "EventFailed",
+            {
+              "label": "EventFailed"
+            }
+          ],
+          [
+            ".",
+            "WebhookSignatureInvalid",
+            {
+              "label": "WebhookSignatureInvalid"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "log",
+      "x": 8,
+      "y": 20,
+      "width": 16,
+      "height": 6,
+      "properties": {
+        "region": "{{REGION}}",
+        "title": "Latest errors and warnings (all services)",
+        "view": "table",
+        "query": "SOURCE '/ecs/habitloop-user-service' | SOURCE '/ecs/habitloop-activity-service' | SOURCE '/ecs/habitloop-challenge-service' | SOURCE '/ecs/habitloop-integration-service' | SOURCE '/ecs/habitloop-analytics-service' | SOURCE '/ecs/habitloop-recommendation-service' | fields @timestamp, Service, CorrelationId, @message | filter @message like /\"@l\":\"(Warning|Error|Fatal)\"/ | sort @timestamp desc | limit 25"
+      }
+    }
+  ]
+}

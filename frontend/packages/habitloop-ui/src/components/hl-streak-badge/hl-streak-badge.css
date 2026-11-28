@@ -1,0 +1,35 @@
+@import '../../global/shared.css';
+
+:host {
+  display: inline-block;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  background: var(--hl-surface-alt, #f3f5fa);
+  color: var(--hl-text-muted, #5f6b7f);
+  white-space: nowrap;
+}
+
+.badge.hot {
+  background: var(--hl-streak-bg, #fff1e0);
+  color: var(--hl-streak-color, #c2410c);
+}
+
+.count {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.best {
+  margin-left: 4px;
+  padding-left: 6px;
+  border-left: 1px solid currentColor;
+  opacity: 0.75;
+  font-size: 0.8rem;
+}

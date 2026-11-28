@@ -1,0 +1,230 @@
+# HabitLoop: the whole app on one machine.
+#   1) copy .env.example to .env and fill in the values
+#   2) docker compose up --build
+#   3) open http://localhost:8080 (site + /api/*) or http://localhost:500X/swagger (each service, ports below)
+#   Mock Wearable: docker compose run --rm mock-wearable --partner-user <mw-id>   (see tools/mock-wearable)
+#   Demo data:     docker compose run --rm seed                                   (see tools/seed)
+#
+# Ports and names are fixed in docs/contracts/conventions.md.
+
+name: habitloop
+
+x-dotnet-env: &dotnet-env
+  ASPNETCORE_ENVIRONMENT: Local
+  Jwt__Key: ${JWT_SECRET:?Copy .env.example to .env and set JWT_SECRET}
+  Jwt__Issuer: habitloop
+  Jwt__Audience: habitloop
+
+# Services that publish events send them to the local event-router (EventBridge + SQS + Lambda stand-in).
+x-event-bus-env: &event-bus-env
+  EventBus__Mode: Local
+  EventBus__LocalRouterUrl: http://event-router:8080
+
+services:
+  # ---------- data stores ----------
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: habitloop
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env and set POSTGRES_PASSWORD}
+      POSTGRES_DB: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./local/postgres/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      # -h 127.0.0.1: only true after the init scripts finish (during init Postgres listens on a socket only)
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U habitloop -d users_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  # Analytics data. Kept on disk in a volume (decision S3), so it survives restarts like Postgres does.
+  # "docker compose down -v" wipes both together. Runs as root only so it can write to the named volume.
+  dynamodb-local:
+    image: amazon/dynamodb-local:latest
+    user: root
+    working_dir: /home/dynamodblocal
+    command: ["-jar", "DynamoDBLocal.jar", "-sharedDb", "-dbPath", "/home/dynamodblocal/data"]
+    volumes:
+      - dynamodata:/home/dynamodblocal/data
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  # ---------- services ----------
+  user-service:
+    build:
+      context: .
+      dockerfile: src/Services/UserService/Dockerfile
+    image: habitloop/user-service:local
+    environment:
+      <<: *dotnet-env
+      ConnectionStrings__Default: Host=postgres;Port=5432;Database=users_db;Username=habitloop;Password=${POSTGRES_PASSWORD}
+    ports:
+      - "5001:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  activity-service:
+    build:
+      context: .
+      dockerfile: src/Services/ActivityService/Dockerfile
+    image: habitloop/activity-service:local
+    environment:
+      <<: [*dotnet-env, *event-bus-env]
+      ConnectionStrings__Default: Host=postgres;Port=5432;Database=activity_db;Username=habitloop;Password=${POSTGRES_PASSWORD}
+      Services__UserService: http://user-service:8080
+      Services__ChallengeService: http://challenge-service:8080
+    ports:
+      - "5002:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      event-router:
+        condition: service_started
+    restart: unless-stopped
+
+  challenge-service:
+    build:
+      context: .
+      dockerfile: src/Services/ChallengeService/Dockerfile
+    image: habitloop/challenge-service:local
+    environment:
+      <<: [*dotnet-env, *event-bus-env]
+      ConnectionStrings__Default: Host=postgres;Port=5432;Database=challenge_db;Username=habitloop;Password=${POSTGRES_PASSWORD}
+    ports:
+      - "5003:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      event-router:
+        condition: service_started
+    restart: unless-stopped
+
+  integration-service:
+    build:
+      context: .
+      dockerfile: src/Services/IntegrationService/Dockerfile
+    image: habitloop/integration-service:local
+    environment:
+      <<: [*dotnet-env, *event-bus-env]
+      ConnectionStrings__Default: Host=postgres;Port=5432;Database=integration_db;Username=habitloop;Password=${POSTGRES_PASSWORD}
+      Webhooks__MockWearable__Secret: ${WEBHOOK_SECRET:?Copy .env.example to .env and set WEBHOOK_SECRET}
+      # "Simulate workout" posts to this container's own webhook
+      Integration__SelfBaseUrl: http://localhost:8080
+    ports:
+      - "5004:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      event-router:
+        condition: service_started
+    restart: unless-stopped
+
+  analytics-service:
+    build:
+      context: .
+      dockerfile: src/Services/AnalyticsService/Dockerfile
+    image: habitloop/analytics-service:local
+    environment:
+      <<: *dotnet-env
+      DynamoDb__ServiceUrl: http://dynamodb-local:8000
+      DynamoDb__TableName: habitloop-analytics
+      DynamoDb__CreateTableOnStartup: "true"
+      Services__UserService: http://user-service:8080
+      Services__ChallengeService: http://challenge-service:8080
+    ports:
+      - "5005:8080"
+    depends_on:
+      - dynamodb-local
+    restart: unless-stopped
+
+  recommendation-service:
+    build:
+      context: .
+      dockerfile: src/Services/RecommendationService/Dockerfile
+    image: habitloop/recommendation-service:local
+    environment:
+      <<: [*dotnet-env, *event-bus-env]
+      ConnectionStrings__Default: Host=postgres;Port=5432;Database=recommendation_db;Username=habitloop;Password=${POSTGRES_PASSWORD}
+      Services__ActivityService: http://activity-service:8080
+      Services__UserService: http://user-service:8080
+      Services__ChallengeService: http://challenge-service:8080
+    ports:
+      - "5006:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      event-router:
+        condition: service_started
+    restart: unless-stopped
+
+  # ---------- local stand-in for EventBridge + SQS + Partner Event Lambda ----------
+  event-router:
+    build:
+      context: .
+      dockerfile: src/Local/EventRouter/Dockerfile
+    image: habitloop/event-router:local
+    environment:
+      <<: *dotnet-env
+      Router__Targets__activity-service: http://activity-service:8080
+      Router__Targets__integration-service: http://integration-service:8080
+      Router__Targets__analytics-service: http://analytics-service:8080
+      Router__Targets__recommendation-service: http://recommendation-service:8080
+    ports:
+      - "5010:8080"
+    restart: unless-stopped
+
+  # ---------- tools (not started by "up"; use: docker compose run --rm mock-wearable -u <mw-id>) ----------
+  mock-wearable:
+    profiles: ["tools"]
+    build:
+      context: .
+      dockerfile: tools/mock-wearable/Dockerfile
+    image: habitloop/mock-wearable:local
+    environment:
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET}
+      # Through nginx, exactly like an outside partner would call us
+      MOCK_WEARABLE_URL: http://nginx
+    depends_on:
+      - nginx
+
+  # Demo data: 4 users, 3 communities, challenges and 4 weeks of history (docker compose run --rm seed)
+  seed:
+    profiles: ["tools"]
+    build:
+      context: .
+      dockerfile: tools/seed/Dockerfile
+    image: habitloop/seed:local
+    environment:
+      HABITLOOP_URL: http://nginx
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?Copy .env.example to .env and set DEMO_PASSWORD}
+    depends_on:
+      - nginx
+
+  # ---------- edge: local "CloudFront + ALB" ----------
+  # The website (SvelteKit + Stencil, built inside Docker by frontend/Dockerfile) plus /api/* routing (local/nginx.conf)
+  nginx:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: habitloop/web:local
+    ports:
+      - "8080:80"
+    depends_on:
+      - user-service
+      - activity-service
+      - challenge-service
+      - integration-service
+      - analytics-service
+      - recommendation-service
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  dynamodata:

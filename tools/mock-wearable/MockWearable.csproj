@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Command-line "partner": sends signed Mock Wearable webhooks to HabitLoop. See README.md in this folder. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>HabitLoop.MockWearable</RootNamespace>
+    <AssemblyName>mock-wearable</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Shared\HabitLoop.Contracts\HabitLoop.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

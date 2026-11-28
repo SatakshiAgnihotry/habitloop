@@ -1,0 +1,205 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="habitloop-aws" name="AWS network">
+    <mxGraphModel dx="1935" dy="1128" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1750" pageHeight="1110" background="light-dark(#FFFFFF,#121212)" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t2" parent="1" style="text;html=1;fontSize=20;fontStyle=1;align=left;" value="HabitLoop: AWS network architecture (ap-south-1)" vertex="1">
+          <mxGeometry height="30" width="700" x="20" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.users;whiteSpace=wrap;labelBackgroundColor=#FFFFFF;labelWidth=90;" value="Users (browser)" vertex="1">
+          <mxGeometry height="60" width="60" x="40" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;align=center;verticalAlign=middle;" value="Mock Wearable (partner)&#xa;signed webhook&#xa;laptop CLI or the&#xa;Simulate button" vertex="1">
+          <mxGeometry height="70" width="130" x="20" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="g5" parent="1" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;" value="AWS Cloud" vertex="1">
+          <mxGeometry height="1000" width="1560" x="170" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="g6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;dashed=1;strokeColor=#8C4FFF;fontColor=#8C4FFF;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;" value="Global (edge)" vertex="1">
+          <mxGeometry height="400" width="200" x="190" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="i7" parent="1" style="sketch=0;points=[];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudfront;whiteSpace=wrap;labelBackgroundColor=#FFFFFF;labelWidth=200;" value="CloudFront&#xa;https://dy4b62qmjjxaz.cloudfront.net&#xa;/* → S3 · /api/* → ALB&#xa;Function habitloop-spa-rewrite" vertex="1">
+          <mxGeometry height="60" width="60" x="260" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="g8" parent="1" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#00A4A6;dashed=1;" value="Region ap-south-1 (Mumbai)" vertex="1">
+          <mxGeometry height="940" width="1300" x="410" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="i9" parent="1" style="sketch=0;points=[];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.simple_storage_service;whiteSpace=wrap;labelBackgroundColor=#FFFFFF;labelWidth=190;" value="S3 habitloop-frontend-&lt;n&gt;&#xa;private, Origin Access Control&#xa;SvelteKit static build" vertex="1">
+          <mxGeometry height="56" width="56" x="262" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="g10" parent="1" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc2;strokeColor=#8C4FFF;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#8C4FFF;dashed=0;" value="VPC habitloop-vpc 10.0.0.0/16" vertex="1">
+          <mxGeometry height="880" width="870" x="430" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="s11" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.internet_gateway;whiteSpace=wrap;labelBackgroundColor=#FFFFFF;labelWidth=100;" value="Internet Gateway" vertex="1">
+          <mxGeometry height="44" width="44" x="480" y="168" as="geometry" />
+        </mxCell>
+        <mxCell id="g12" parent="1" style="fillColor=none;strokeColor=#147EBA;dashed=1;verticalAlign=top;fontStyle=1;fontColor=#147EBA;whiteSpace=wrap;html=1;align=center;" value="Availability Zone ap-south-1a" vertex="1">
+          <mxGeometry height="760" width="410" x="450" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="g13" parent="1" style="fillColor=none;strokeColor=#147EBA;dashed=1;verticalAlign=top;fontStyle=1;fontColor=#147EBA;whiteSpace=wrap;html=1;align=center;" value="Availability Zone ap-south-1b" vertex="1">
+          <mxGeometry height="760" width="410" x="870" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="g14" parent="1" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;strokeColor=#7AA116;fillColor=#F2F6E8;verticalAlign=top;align=left;spacingLeft=30;fontColor=#7AA116;dashed=0;grStroke=0;" value="Public subnet habitloop-public-1 10.0.0.0/24 · NACL habitloop-nacl-public" vertex="1">
+          <mxGeometry height="150" width="380" x="465" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="g15" parent="1" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;strokeColor=#7AA116;fillColor=#F2F6E8;verticalAlign=top;align=left;spacingLeft=30;fontColor=#7AA116;dashed=0;grStroke=0;" value="Public subnet habitloop-public-2 10.0.1.0/24 · NACL habitloop-nacl-public" vertex="1">
+          <mxGeometry height="150" width="380" x="885" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="g16" parent="1" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;strokeColor=#00A4A6;fillColor=#E6F6F7;verticalAlign=top;align=left;spacingLeft=30;fontColor=#00A4A6;dashed=0;grStroke=0;" value="Private app subnet habitloop-private-app-1 10.0.10.0/24 · NACL habitloop-nacl-app · 0.0.0.0/0 → NAT" vertex="1">
+          <mxGeometry height="330" width="380" x="465" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="g17" parent="1" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;strokeColor=#00A4A6;fillColor=#E6F6F7;verticalAlign=top;align=left;spacingLeft=30;fontColor=#00A4A6;dashed=0;grStroke=0;" value="Private app subnet habitloop-private-app-2 10.0.11.0/24 · NACL habitloop-nacl-app · 0.0.0.0/0 → NAT" vertex="1">
+          <mxGeometry height="330" width="380" x="885" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="g18" parent="1" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;strokeColor=#00A4A6;fillColor=#E6F6F7;verticalAlign=top;align=left;spacingLeft=30;fontColor=#00A4A6;dashed=0;grStroke=0;" value="Private DB subnet habitloop-private-db-1 10.0.20.0/24 · NACL habitloop-nacl-db · local only" vertex="1">
+          <mxGeometry height="180" width="380" x="465" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="g19" parent="1" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;strokeColor=#00A4A6;fillColor=#E6F6F7;verticalAlign=top;align=left;spacingLeft=30;fontColor=#00A4A6;dashed=0;grStroke=0;" value="Private DB subnet habitloop-private-db-2 10.0.21.0/24 · NACL habitloop-nacl-db · local only" vertex="1">
+          <mxGeometry height="180" width="380" x="885" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="s20" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=middle;verticalAlign=middle;align=left;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.nat_gateway;whiteSpace=wrap;labelBackgroundColor=#FFFFFF;labelWidth=230;labelPosition=right;spacingLeft=6;" value="NAT Gateway (one, shared)&#xa;outbound: AWS APIs, ECR, Secrets" vertex="1">
+          <mxGeometry height="50" width="50" x="520" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="s21" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=middle;verticalAlign=middle;align=left;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.application_load_balancer;whiteSpace=wrap;spacingLeft=6;labelWidth=330;labelPosition=right;labelBackgroundColor=none;" value="ALB habitloop-alb :80 (spans both AZs)&#xa;SG habitloop-alb-sg: CloudFront origin-facing prefix list only&#xa;path rules → 6 target groups (/health)" vertex="1">
+          <mxGeometry height="60" width="60" x="845" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="g22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF0E6;strokeColor=#ED7100;dashed=1;verticalAlign=top;align=left;spacingLeft=8;fontSize=10;fontColor=#ED7100;fontStyle=1;" value="ECS cluster habitloop-cluster (Fargate) · Service Connect namespace habitloop.local · SG habitloop-ecs-sg: 8080 from habitloop-alb-sg and itself" vertex="1">
+          <mxGeometry height="245" width="770" x="480" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="b23" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFFFFF;strokeColor=#ED7100;align=center;verticalAlign=middle;" value="User Service&#xa;0.25 vCPU / 1 GB · 1–3 tasks (CPU 60%)" vertex="1">
+          <mxGeometry height="70" width="230" x="500" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="b24" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFFFFF;strokeColor=#ED7100;align=center;verticalAlign=middle;" value="Activity Service&#xa;0.25 vCPU / 1 GB · 1–3 tasks (CPU 60%)" vertex="1">
+          <mxGeometry height="70" width="230" x="750" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="b25" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFFFFF;strokeColor=#ED7100;align=center;verticalAlign=middle;" value="Challenge Service&#xa;0.25 vCPU / 1 GB · 1–3 tasks (CPU 60%)" vertex="1">
+          <mxGeometry height="70" width="230" x="1000" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="b26" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFFFFF;strokeColor=#ED7100;align=center;verticalAlign=middle;" value="Integration Service&#xa;0.25 vCPU / 1 GB · 1–3 tasks (CPU 60%)" vertex="1">
+          <mxGeometry height="70" width="230" x="500" y="625" as="geometry" />
+        </mxCell>
+        <mxCell id="b27" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFFFFF;strokeColor=#ED7100;align=center;verticalAlign=middle;" value="Analytics Service&#xa;0.25 vCPU / 1 GB · 1–3 tasks (CPU 60%)" vertex="1">
+          <mxGeometry height="70" width="230" x="750" y="625" as="geometry" />
+        </mxCell>
+        <mxCell id="b28" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFFFFF;strokeColor=#ED7100;align=center;verticalAlign=middle;" value="Recommendation Service&#xa;0.25 vCPU / 1 GB · 1–3 tasks (CPU 60%)" vertex="1">
+          <mxGeometry height="70" width="230" x="1000" y="625" as="geometry" />
+        </mxCell>
+        <mxCell id="n29" parent="1" style="text;html=1;whiteSpace=wrap;fontSize=10;align=left;verticalAlign=top;fontColor=#545B64;" value="Tasks run in both app subnets (spread across AZs when scaled out). No public IPs." vertex="1">
+          <mxGeometry height="20" width="600" x="495" y="715" as="geometry" />
+        </mxCell>
+        <mxCell id="i30" parent="1" style="sketch=0;points=[];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=middle;verticalAlign=middle;align=left;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;whiteSpace=wrap;spacingLeft=6;labelWidth=290;labelPosition=right;labelBackgroundColor=none;" value="RDS PostgreSQL 18 habitloop-postgres&#xa;db.t4g.micro, Single-AZ, encrypted&#xa;SG habitloop-rds-sg: 5432 from habitloop-ecs-sg only&#xa;5 databases, one per service" vertex="1">
+          <mxGeometry height="56" width="56" x="490" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="b31" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFFFFF;strokeColor=#C925D1;align=center;verticalAlign=middle;" value="Subnet group spans both AZs.&#xa;Single-AZ instance (cost choice):&#xa;no standby here." vertex="1">
+          <mxGeometry height="60" width="210" x="970" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="s32" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.endpoints;whiteSpace=wrap;labelBackgroundColor=#FFFFFF;labelWidth=90;" value="S3 gateway endpoint" vertex="1">
+          <mxGeometry height="40" width="40" x="1255" y="168" as="geometry" />
+        </mxCell>
+        <mxCell id="s33" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=top;verticalAlign=bottom;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.endpoints;whiteSpace=wrap;labelBackgroundColor=#FFFFFF;labelWidth=90;" value="DynamoDB gateway endpoint" vertex="1">
+          <mxGeometry height="40" width="40" x="1255" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="i34" parent="1" style="sketch=0;points=[];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;whiteSpace=wrap;labelBackgroundColor=#FFFFFF;labelWidth=130;" value="DynamoDB habitloop-analytics&#xa;on-demand · pk/sk · TTL ttl" vertex="1">
+          <mxGeometry height="56" width="56" x="1380" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="i35" parent="1" style="sketch=0;points=[];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.eventbridge;whiteSpace=wrap;labelBackgroundColor=#FFFFFF;labelWidth=150;" value="EventBridge bus habitloop-bus&#xa;5 rules by detail-type" vertex="1">
+          <mxGeometry height="56" width="56" x="1380" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="i36" parent="1" style="sketch=0;points=[];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;whiteSpace=wrap;labelBackgroundColor=#FFFFFF;labelWidth=180;" value="Lambda habitloop-partner-event-processor&#xa;.NET 10 · normalizes partner events&#xa;(not in the VPC)" vertex="1">
+          <mxGeometry height="56" width="56" x="1560" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="i37" parent="1" style="sketch=0;points=[];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sqs;whiteSpace=wrap;labelBackgroundColor=#FFFFFF;labelWidth=120;" value="SQS habitloop-activity / integration /&#xa;analytics / recommendation queues&#xa;+ DLQs (maxReceiveCount 5)" vertex="1">
+          <mxGeometry height="56" width="56" x="1380" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="i38" parent="1" style="sketch=0;points=[];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sqs;whiteSpace=wrap;labelBackgroundColor=#FFFFFF;labelWidth=180;" value="SQS habitloop-partner-events-dlq&#xa;(Lambda rule DLQ)" vertex="1">
+          <mxGeometry height="44" width="44" x="1566" y="296" as="geometry" />
+        </mxCell>
+        <mxCell id="i39" parent="1" style="sketch=0;points=[];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.secrets_manager;whiteSpace=wrap;labelBackgroundColor=#FFFFFF;labelWidth=130;" value="Secrets Manager&#xa;habitloop/jwt-key · habitloop/webhook-secret&#xa;rds!db-… (managed by RDS)" vertex="1">
+          <mxGeometry height="56" width="56" x="1380" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="i40" parent="1" style="sketch=0;points=[];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecr;whiteSpace=wrap;labelBackgroundColor=#FFFFFF;labelWidth=170;" value="ECR habitloop/* (6 repositories)&#xa;scan on push" vertex="1">
+          <mxGeometry height="56" width="56" x="1560" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="i41" parent="1" style="sketch=0;points=[];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch_2;whiteSpace=wrap;labelBackgroundColor=#FFFFFF;labelWidth=160;" value="CloudWatch&#xa;Logs /ecs/habitloop-*, Container Insights,&#xa;habitloop-dashboard, 8 alarms" vertex="1">
+          <mxGeometry height="56" width="56" x="1380" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="i42" parent="1" style="sketch=0;points=[];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sns;whiteSpace=wrap;labelBackgroundColor=#FFFFFF;labelWidth=160;" value="SNS Habitloop-alerts → email" vertex="1">
+          <mxGeometry height="56" width="56" x="1560" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="i43" parent="1" style="sketch=0;points=[];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.identity_and_access_management;whiteSpace=wrap;labelBackgroundColor=#FFFFFF;labelWidth=180;" value="IAM: 1 task execution role,&#xa;5 task roles, 1 Lambda role&#xa;(least privilege)" vertex="1">
+          <mxGeometry height="44" width="44" x="1566" y="905" as="geometry" />
+        </mxCell>
+        <mxCell id="e44" edge="1" parent="1" source="s3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;strokeColor=#232F3E;fontColor=#232F3E;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="i7" value="HTTPS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e45" edge="1" parent="1" source="b4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;strokeColor=#B85450;fontColor=#B85450;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.75;" target="i7" value="POST /api/webhooks/mock-wearable (HMAC)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e46" edge="1" parent="1" source="i7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;strokeColor=#7AA116;fontColor=#7AA116;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="i9" value="/*  (OAC)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e47" edge="1" parent="1" source="i7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;strokeColor=#8C4FFF;fontColor=#8C4FFF;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="s21" value="/api/* → HTTP 80 (CachingDisabled, AllViewer)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e48" edge="1" parent="1" source="s21" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;strokeColor=#8C4FFF;fontColor=#8C4FFF;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="b24" value=":8080">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e49" edge="1" parent="1" source="b27" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;strokeColor=#C925D1;fontColor=#C925D1;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;" target="i30" value="5432 (SSL)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e50" edge="1" parent="1" source="b28" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;strokeColor=#C925D1;fontColor=#C925D1;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.25;" target="s33" value="Analytics → DynamoDB">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e51" edge="1" parent="1" source="s33" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;strokeColor=#C925D1;fontColor=#C925D1;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="i34" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e52" edge="1" parent="1" source="b23" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;strokeColor=#545B64;fontColor=#545B64;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;exitX=0.25;exitY=0;" target="s20" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e53" edge="1" parent="1" source="s20" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;strokeColor=#545B64;fontColor=#545B64;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="s11" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e54" edge="1" parent="1" source="b25" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;strokeColor=#E7157B;fontColor=#E7157B;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;exitY=0.25;entryX=0;entryY=0.5;exitX=1;" target="i35" value="PutEvents">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1318" y="552" />
+              <mxPoint x="1318" y="168" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e55" edge="1" parent="1" source="i35" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;strokeColor=#ED7100;fontColor=#ED7100;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;exitY=0.25;entryX=0;entryY=0.25;exitX=1;" target="i36" value="partner.event.received">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e56" edge="1" parent="1" source="i36" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;strokeColor=#ED7100;fontColor=#ED7100;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;exitY=0.75;entryX=1;entryY=0.75;exitX=0;" target="i35" value="normalized / rejected">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e57" edge="1" parent="1" source="i35" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;strokeColor=#E7157B;fontColor=#E7157B;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="i37" value="rules → queues">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e58" edge="1" parent="1" source="i35" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;strokeColor=#E7157B;fontColor=#E7157B;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;exitY=1;entryX=0;entryY=0.5;exitX=1;" target="i38" value="failed delivery">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1495" y="196" />
+              <mxPoint x="1495" y="318" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e59" edge="1" parent="1" source="i37" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;strokeColor=#E7157B;fontColor=#E7157B;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;exitY=0.5;entryX=1;entryY=0.5;exitX=0;" target="b28" value="long poll">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1331" y="318" />
+              <mxPoint x="1331" y="660" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e60" edge="1" parent="1" source="i41" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=10;strokeColor=#E7157B;fontColor=#E7157B;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="i42" value="alarms">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n61" parent="1" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=top;fontColor=#545B64;" value="Solid = request path · dashed = outbound / async. Security groups chain: habitloop-alb-sg (80 from CloudFront) → habitloop-ecs-sg (8080) → habitloop-rds-sg (5432). One NACL per tier (stateless, with ephemeral-port rules). Services call each other by Service Connect names (http://user-service:8080), the same names as in Docker Compose. /internal/* is never routed by the ALB. Event flow: Integration → habitloop-bus → Lambda → habitloop-bus → SQS → Activity / Integration / Analytics / Recommendation." vertex="1">
+          <mxGeometry height="40" width="1700" x="20" y="1060" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    AWS Lambda "habitloop-partner-event-processor" (runtime dotnet10, zip deployment; see the AWS guide step 8.1).
+    Handler: HabitLoop.PartnerEventProcessor::HabitLoop.PartnerEventProcessor.Function::HandleAsync
+    It references only HabitLoop.Contracts (no ASP.NET Core), so the package stays small.
+  -->
+  <PropertyGroup>
+    <RootNamespace>HabitLoop.PartnerEventProcessor</RootNamespace>
+    <AssemblyName>HabitLoop.PartnerEventProcessor</AssemblyName>
+    <AWSProjectType>Lambda</AWSProjectType>
+    <GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\HabitLoop.Contracts\HabitLoop.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Amazon.Lambda.Core" />
+    <PackageReference Include="AWSSDK.EventBridge" />
+  </ItemGroup>
+
+</Project>

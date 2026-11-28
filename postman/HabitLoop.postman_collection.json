@@ -1,0 +1,1014 @@
+{
+  "info": {
+    "name": "HabitLoop",
+    "description": "HabitLoop API walkthrough (case study steps 1-7) plus extras.\n\nRun the folders in order (Collection Runner, or Newman). Each request saves the IDs the next one needs into collection variables.\n\n- Local: baseUrl = http://localhost:8080 (nginx in docker compose).\n- AWS: baseUrl = https://<your-distribution>.cloudfront.net\n- Newman in Docker (laptop): docker run --rm -v \"${PWD}/postman:/etc/newman\" postman/newman run HabitLoop.postman_collection.json --env-var baseUrl=http://host.docker.internal:8080\n\nThe 'Extras' folder needs webhookSecret (the WEBHOOK_SECRET from your .env) to sign a partner webhook by hand. Never commit that value.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Calendar dates in Asia/Kolkata (the default user timezone): today, a start 12 days ago, an end 17 days ahead",
+          "const now = new Date(Date.now() + 5.5 * 3600 * 1000);",
+          "const day = (offset) => new Date(now.getTime() + offset * 86400000).toISOString().slice(0, 10);",
+          "pm.collectionVariables.set(\"today\", day(0));",
+          "pm.collectionVariables.set(\"yesterday\", day(-1));",
+          "pm.collectionVariables.set(\"startDate\", day(-12));",
+          "pm.collectionVariables.set(\"endDate\", day(17));"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "password",
+      "value": "Passw0rd1"
+    },
+    {
+      "key": "webhookSecret",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "otherToken",
+      "value": ""
+    },
+    {
+      "key": "email",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "habitId",
+      "value": ""
+    },
+    {
+      "key": "communityId",
+      "value": ""
+    },
+    {
+      "key": "challengeId",
+      "value": ""
+    },
+    {
+      "key": "connectionId",
+      "value": ""
+    },
+    {
+      "key": "partnerUserId",
+      "value": ""
+    },
+    {
+      "key": "rawEventId",
+      "value": ""
+    },
+    {
+      "key": "recommendationId",
+      "value": ""
+    },
+    {
+      "key": "otherCommunityId",
+      "value": ""
+    },
+    {
+      "key": "today",
+      "value": ""
+    },
+    {
+      "key": "yesterday",
+      "value": ""
+    },
+    {
+      "key": "startDate",
+      "value": ""
+    },
+    {
+      "key": "endDate",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1 Register and create a habit",
+      "item": [
+        {
+          "name": "Register (Asha)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set(\"token\", json.data.token);",
+                  "pm.collectionVariables.set(\"userId\", json.data.user.id);",
+                  "pm.collectionVariables.set(\"email\", json.data.user.email);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"asha-{{$guid}}@example.com\",\n  \"password\": \"{{password}}\",\n  \"displayName\": \"Asha\",\n  \"timezone\": \"Asia/Kolkata\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set(\"token\", json.data.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Update my profile (interests)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"interests saved\", () => pm.expect(json.data.interests).to.eql([\"Running\", \"Cycling\"]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"displayName\": \"Asha\",\n  \"timezone\": \"Asia/Kolkata\",\n  \"interests\": [\"Running\", \"Cycling\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/users/me"
+          }
+        },
+        {
+          "name": "Create habit (Morning Run, started 12 days ago)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set(\"habitId\", json.data.id);",
+                  "pm.test(\"start date\", () => pm.expect(json.data.startDate).to.eql(pm.collectionVariables.get(\"startDate\")));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Morning Run\",\n  \"category\": \"Running\",\n  \"schedule\": { \"frequencyType\": \"Daily\", \"preferredTime\": \"07:00\" },\n  \"targetValue\": 3,\n  \"targetUnit\": \"km\",\n  \"startDate\": \"{{startDate}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/habits"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 Join a challenge and connect the wearable",
+      "item": [
+        {
+          "name": "Create community (Pune Runners, public)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set(\"communityId\", json.data.id);",
+                  "pm.test(\"I'm the owner\", () => pm.expect(json.data.myRole).to.eql(\"Owner\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Pune Runners\",\n  \"description\": \"Morning runs around Pune\",\n  \"category\": \"Running\",\n  \"visibility\": \"Public\"\n}"
+            },
+            "url": "{{baseUrl}}/api/communities"
+          }
+        },
+        {
+          "name": "Create challenge (in the active community)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set(\"challengeId\", json.data.id);",
+                  "pm.test(\"creator joined\", () => pm.expect(json.data.isParticipant).to.eql(true));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Community-Id",
+                "value": "{{communityId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"30-day 5K streak\",\n  \"category\": \"Running\",\n  \"visibility\": \"Public\",\n  \"startDate\": \"{{startDate}}\",\n  \"endDate\": \"{{endDate}}\",\n  \"targetDays\": 20\n}"
+            },
+            "url": "{{baseUrl}}/api/challenges"
+          }
+        },
+        {
+          "name": "Challenge feed",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"my challenge is listed\", () => pm.expect(json.data[0].id).to.eql(pm.collectionVariables.get(\"challengeId\")));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Community-Id",
+                "value": "{{communityId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/challenges"
+          }
+        },
+        {
+          "name": "Link habit to challenge",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"linked\", () => pm.expect(json.data.linkedChallenges[0].challengeId).to.eql(pm.collectionVariables.get(\"challengeId\")));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/habits/{{habitId}}/challenges/{{challengeId}}"
+          }
+        },
+        {
+          "name": "Log yesterday as Done (07:15)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"Done, manual, 7 o'clock\", () => pm.expect(json.data.localHour).to.eql(7));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"{{yesterday}}\",\n  \"status\": \"Done\",\n  \"completedAt\": \"{{yesterday}}T07:15:00+05:30\"\n}"
+            },
+            "url": "{{baseUrl}}/api/habits/{{habitId}}/logs"
+          }
+        },
+        {
+          "name": "Partners",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"Mock Wearable\", () => pm.expect(json.data[0].key).to.eql(\"mock-wearable\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/integrations/providers"
+          }
+        },
+        {
+          "name": "Connect Mock Wearable",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set(\"connectionId\", json.data.id);",
+                  "pm.collectionVariables.set(\"partnerUserId\", json.data.externalUserId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"provider\": \"mock-wearable\"\n}"
+            },
+            "url": "{{baseUrl}}/api/integrations/connect"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3-5 Wearable event, Lambda normalizer, activity log",
+      "item": [
+        {
+          "name": "Simulate workout (3.1 miles, signed webhook)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"202 Accepted\", () => pm.response.to.have.status(202));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set(\"rawEventId\", json.data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activityType\": \"run\",\n  \"distance\": 3.1,\n  \"distanceUnit\": \"mi\",\n  \"durationMinutes\": 28\n}"
+            },
+            "url": "{{baseUrl}}/api/integrations/{{connectionId}}/simulate"
+          }
+        },
+        {
+          "name": "Raw events (after 3 s: Processed)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Wait for EventBridge -> Lambda -> SQS (or the local event-router)",
+                  "setTimeout(() => {}, 3000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"normalized and processed\", () => pm.expect(json.data[0].status).to.eql(\"Processed\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/integrations/events?limit=5"
+          }
+        },
+        {
+          "name": "Today (Morning Run done by the wearable)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Activity and Integration handle the normalized event in parallel, so give Activity a moment too",
+                  "setTimeout(() => {}, 1000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"Done\", () => pm.expect(json.data.items[0].status).to.eql(\"Done\"));",
+                  "pm.test(\"from the wearable\", () => pm.expect(json.data.items[0].source).to.eql(\"Wearable\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/activity/today"
+          }
+        },
+        {
+          "name": "Habit logs (miles became km)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"4.99 km\", () => pm.expect(json.data[1].value).to.eql(4.99));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/habits/{{habitId}}/logs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6 Analytics",
+      "item": [
+        {
+          "name": "My summary (streak 2)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(() => {}, 2000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"yesterday + today\", () => pm.expect(json.data.habits[0].currentStreak).to.eql(2));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/analytics/me/summary"
+          }
+        },
+        {
+          "name": "Habit stats (trend, by hour, by weekday)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"habit\", () => pm.expect(json.data.habitId).to.eql(pm.collectionVariables.get(\"habitId\")));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/analytics/habits/{{habitId}}"
+          }
+        },
+        {
+          "name": "Challenge leaderboard",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"2 days so far\", () => pm.expect(json.data.entries[0].daysCompleted).to.eql(2));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Community-Id",
+                "value": "{{communityId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/analytics/challenges/{{challengeId}}/leaderboard"
+          }
+        },
+        {
+          "name": "Community group trends",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"running counted\", () => pm.expect(json.data.byCategory[0].category).to.eql(\"Running\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/analytics/communities/{{communityId}}/cohorts?weeks=4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "7 Recommendations",
+      "item": [
+        {
+          "name": "Register a second user (Ravi)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set(\"otherToken\", json.data.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ravi-{{$guid}}@example.com\",\n  \"password\": \"{{password}}\",\n  \"displayName\": \"Ravi\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Ravi creates a public cycling community",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set(\"otherCommunityId\", json.data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{otherToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Weekend Cyclists\",\n  \"category\": \"Cycling\",\n  \"visibility\": \"Public\"\n}"
+            },
+            "url": "{{baseUrl}}/api/communities"
+          }
+        },
+        {
+          "name": "Refresh my recommendations",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set(\"recommendationId\", json.data.find(r => r.type === \"Community\").id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/recommendations/refresh"
+          }
+        },
+        {
+          "name": "Accept (join the community)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"accepted\", () => pm.expect(json.data.status).to.eql(\"Accepted\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/recommendations/{{recommendationId}}/accept"
+          }
+        },
+        {
+          "name": "My recommendations (all)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/recommendations"
+          }
+        }
+      ]
+    },
+    {
+      "name": "8 Tenant isolation",
+      "item": [
+        {
+          "name": "Ravi asks for Asha's community challenges (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"403 Forbidden\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{otherToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Community-Id",
+                "value": "{{communityId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/challenges"
+          }
+        },
+        {
+          "name": "Ravi asks for Asha's leaderboard (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"403 Forbidden\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{otherToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Community-Id",
+                "value": "{{communityId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/analytics/challenges/{{challengeId}}/leaderboard"
+          }
+        },
+        {
+          "name": "No token (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"401 Unauthorized\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Extras (manual)",
+      "item": [
+        {
+          "name": "Partner webhook, signed by hand (needs webhookSecret)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Signs the body like a real partner: HMAC-SHA256(secret, \"<unix seconds>.<raw body>\")",
+                  "pm.collectionVariables.set(\"partnerEventId\", \"mw-evt-\" + Date.now());",
+                  "// pm.variables also reads environment values, so Newman can pass it: --env-var webhookSecret=...",
+                  "const secret = pm.variables.get(\"webhookSecret\");",
+                  "if (!secret) { throw new Error(\"Set webhookSecret (WEBHOOK_SECRET from .env): collection variable, or --env-var in Newman.\"); }",
+                  "const ts = Math.floor(Date.now() / 1000).toString();",
+                  "const body = pm.variables.replaceIn(pm.request.body.raw);",
+                  "const cryptoJs = require(\"crypto-js\");",
+                  "const signature = cryptoJs.HmacSHA256(ts + \".\" + body, secret).toString(cryptoJs.enc.Hex);",
+                  "pm.request.headers.upsert({ key: \"X-HL-Timestamp\", value: ts });",
+                  "pm.request.headers.upsert({ key: \"X-HL-Signature\", value: \"sha256=\" + signature });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"202 Accepted\", () => pm.response.to.have.status(202));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"eventId\":\"{{partnerEventId}}\",\"partnerUserId\":\"{{partnerUserId}}\",\"deviceType\":\"watch\",\"activityType\":\"walk\",\"distance\":2.5,\"distanceUnit\":\"km\",\"durationSec\":1800,\"steps\":3200,\"startTime\":\"{{yesterday}}T12:00:00Z\",\"endTime\":\"{{yesterday}}T12:30:00Z\"}"
+            },
+            "url": "{{baseUrl}}/api/webhooks/mock-wearable"
+          }
+        },
+        {
+          "name": "Webhook with a bad signature (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"401 Unauthorized\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-HL-Timestamp",
+                "value": "1763602500"
+              },
+              {
+                "key": "X-HL-Signature",
+                "value": "sha256=0000"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"eventId\":\"mw-evt-bad\",\"partnerUserId\":\"mw-000000\"}"
+            },
+            "url": "{{baseUrl}}/api/webhooks/mock-wearable"
+          }
+        },
+        {
+          "name": "Dismiss a recommendation",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/recommendations/{{recommendationId}}/dismiss"
+          }
+        },
+        {
+          "name": "Archive the habit",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/habits/{{habitId}}"
+          }
+        }
+      ]
+    }
+  ]
+}

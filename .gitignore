@@ -1,0 +1,46 @@
+# ---- .NET ----
+bin/
+obj/
+*.user
+*.suo
+*.rsuser
+.vs/
+TestResults/
+*.trx
+coverage*.xml
+
+# ---- Node / SvelteKit / Stencil ----
+node_modules/
+.svelte-kit/
+build/
+dist/
+www/
+loader/
+.stencil/
+*.tsbuildinfo
+.vercel/
+test-results/
+playwright-report/
+
+# ---- Editors / OS ----
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ---- Secrets: never commit real values (use .env.example) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+
+# ---- Not part of the HabitLoop source ----
+*.zip
+Case Study 3 - HabitLoop.pdf
+
+# ---- Local build outputs (Lambda package, exported site) ----
+artifacts/
+
+# ---- Static site export for S3 (docker build --target site --output ...) ----
+frontend-dist/

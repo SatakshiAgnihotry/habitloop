@@ -1,0 +1,23 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/.svelte-kit/
+**/.vs/
+**/.idea/
+**/TestResults/
+.git/
+.env
+.env.*
+*.zip
+*.pdf
+docs/
+postman/
+**/artifacts/
+
+# Frontend build outputs (built again inside Docker)
+frontend/**/dist/
+frontend/**/www/
+frontend/**/loader/
+frontend/**/build/
+**/test-results/
+**/playwright-report/
